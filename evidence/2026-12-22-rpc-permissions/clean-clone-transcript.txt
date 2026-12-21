@@ -1,0 +1,1325 @@
+$ cp -r <staged pack> /tmp/clean-rpc-permissions && cd /tmp/clean-rpc-permissions/evidence/2026-12-22-rpc-permissions
+$ python3 harness/model.py
+{
+  "cases": [
+    {
+      "case": "roles_enum",
+      "expected": [
+        "GUEST",
+        "USER",
+        "IDENTIFIED",
+        "ADMIN",
+        "PROXY",
+        "FORBID"
+      ],
+      "got": [
+        "GUEST",
+        "USER",
+        "IDENTIFIED",
+        "ADMIN",
+        "PROXY",
+        "FORBID"
+      ],
+      "pass": true
+    },
+    {
+      "case": "handler_counts",
+      "expected": [
+        74,
+        23,
+        51,
+        63
+      ],
+      "got": [
+        74,
+        23,
+        51,
+        63
+      ],
+      "pass": true
+    },
+    {
+      "case": "admin_methods_sorted_sample",
+      "expected": [
+        "blacklist",
+        "stop",
+        "wallet_propose"
+      ],
+      "got": [
+        "blacklist",
+        "stop",
+        "wallet_propose"
+      ],
+      "pass": true
+    },
+    {
+      "case": "role_admin_ip_no_password",
+      "expected": "ADMIN",
+      "got": "ADMIN",
+      "pass": true
+    },
+    {
+      "case": "role_admin_network_address",
+      "expected": "ADMIN",
+      "got": "ADMIN",
+      "pass": true
+    },
+    {
+      "case": "role_guest_admin_method_forbid",
+      "expected": "FORBID",
+      "got": "FORBID",
+      "pass": true
+    },
+    {
+      "case": "role_guest_user_method",
+      "expected": "GUEST",
+      "got": "GUEST",
+      "pass": true
+    },
+    {
+      "case": "role_identified_user_method",
+      "expected": "IDENTIFIED",
+      "got": "IDENTIFIED",
+      "pass": true
+    },
+    {
+      "case": "role_identified_admin_method_forbid",
+      "expected": "FORBID",
+      "got": "FORBID",
+      "pass": true
+    },
+    {
+      "case": "role_proxy_no_user",
+      "expected": "PROXY",
+      "got": "PROXY",
+      "pass": true
+    },
+    {
+      "case": "role_unknown_method_guest_not_forbid",
+      "expected": "GUEST",
+      "got": "GUEST",
+      "pass": true
+    },
+    {
+      "case": "role_required_unknown_forbid",
+      "expected": "FORBID",
+      "got": "FORBID",
+      "pass": true
+    },
+    {
+      "case": "role_admin_password_both_required",
+      "expected": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "got": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "role_admin_only_user_set_needs_empty_password",
+      "expected": [
+        false,
+        true
+      ],
+      "got": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "role_wrong_password_admin_ip_guest_or_forbid",
+      "expected": [
+        "GUEST",
+        "FORBID"
+      ],
+      "got": [
+        "GUEST",
+        "FORBID"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ip_allowed_family_isolation",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "got": [
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "is_unlimited",
+      "expected": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "got": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "fill_admin_handler_guest_no_permission",
+      "expected": "rpcNO_PERMISSION",
+      "got": "rpcNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "fill_admin_handler_identified_no_permission",
+      "expected": "rpcNO_PERMISSION",
+      "got": "rpcNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "fill_user_handler_all_nonadmin_roles",
+      "expected": [
+        "rpcSUCCESS",
+        "rpcSUCCESS",
+        "rpcSUCCESS",
+        "rpcSUCCESS"
+      ],
+      "got": [
+        "rpcSUCCESS",
+        "rpcSUCCESS",
+        "rpcSUCCESS",
+        "rpcSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "handler_api_ranges",
+      "expected": [
+        [
+          "ping",
+          "USER",
+          "NO_CONDITION",
+          1,
+          3
+        ],
+        [
+          "ledger_header",
+          "USER",
+          "NO_CONDITION",
+          1,
+          1
+        ],
+        null,
+        null
+      ],
+      "got": [
+        [
+          "ping",
+          "USER",
+          "NO_CONDITION",
+          1,
+          3
+        ],
+        [
+          "ledger_header",
+          "USER",
+          "NO_CONDITION",
+          1,
+          1
+        ],
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "case": "api_version_parse",
+      "expected": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "got": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "case": "fill_too_busy_boundary_and_unlimited_bypass",
+      "expected": [
+        "rpcSUCCESS",
+        "rpcTOO_BUSY",
+        "rpcSUCCESS",
+        "rpcTOO_BUSY"
+      ],
+      "got": [
+        "rpcSUCCESS",
+        "rpcTOO_BUSY",
+        "rpcSUCCESS",
+        "rpcTOO_BUSY"
+      ],
+      "pass": true
+    },
+    {
+      "case": "fill_command_missing_and_mismatch",
+      "expected": [
+        "rpcCOMMAND_MISSING",
+        "rpcUNKNOWN_COMMAND",
+        "rpcUNKNOWN_COMMAND"
+      ],
+      "got": [
+        "rpcCOMMAND_MISSING",
+        "rpcUNKNOWN_COMMAND",
+        "rpcUNKNOWN_COMMAND"
+      ],
+      "pass": true
+    },
+    {
+      "case": "condition_no_condition_bypasses_all",
+      "expected": "rpcSUCCESS",
+      "got": "rpcSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "condition_order_amendment_before_unl",
+      "expected": "rpcAMENDMENT_BLOCKED",
+      "got": "rpcAMENDMENT_BLOCKED",
+      "pass": true
+    },
+    {
+      "case": "condition_unl",
+      "expected": "rpcEXPIRED_VALIDATOR_LIST",
+      "got": "rpcEXPIRED_VALIDATOR_LIST",
+      "pass": true
+    },
+    {
+      "case": "condition_mode_api_split",
+      "expected": [
+        "rpcNO_NETWORK",
+        "rpcNOT_SYNCED"
+      ],
+      "got": [
+        "rpcNO_NETWORK",
+        "rpcNOT_SYNCED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "condition_age_boundary",
+      "expected": [
+        "rpcSUCCESS",
+        "rpcNO_CURRENT"
+      ],
+      "got": [
+        "rpcSUCCESS",
+        "rpcNO_CURRENT"
+      ],
+      "pass": true
+    },
+    {
+      "case": "condition_current_behind_boundary",
+      "expected": [
+        "rpcSUCCESS",
+        "rpcNOT_SYNCED"
+      ],
+      "got": [
+        "rpcSUCCESS",
+        "rpcNOT_SYNCED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "condition_closed_and_standalone_age_skip",
+      "expected": [
+        "rpcNO_CLOSED",
+        "rpcSUCCESS"
+      ],
+      "got": [
+        "rpcNO_CLOSED",
+        "rpcSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "exception_load_upgrade_only_from_reference",
+      "expected": [
+        "feeExceptionRPC",
+        "feeHeavyBurdenRPC"
+      ],
+      "got": [
+        "feeExceptionRPC",
+        "feeHeavyBurdenRPC"
+      ],
+      "pass": true
+    },
+    {
+      "case": "http_params_shapes",
+      "expected": [
+        [
+          true,
+          {},
+          0
+        ],
+        [
+          true,
+          {
+            "a": 1
+          },
+          0
+        ],
+        [
+          true,
+          null,
+          0
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ]
+      ],
+      "got": [
+        [
+          true,
+          {},
+          0
+        ],
+        [
+          true,
+          {
+            "a": 1
+          },
+          0
+        ],
+        [
+          true,
+          null,
+          0
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ],
+        [
+          false,
+          "params unparseable",
+          100
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "ws_precheck",
+      "expected": [
+        [
+          null,
+          0
+        ],
+        [
+          "missingCommand",
+          100
+        ],
+        [
+          "missingCommand",
+          100
+        ],
+        [
+          "invalid_API_version",
+          100
+        ]
+      ],
+      "got": [
+        [
+          null,
+          0
+        ],
+        [
+          "missingCommand",
+          100
+        ],
+        [
+          "missingCommand",
+          100
+        ],
+        [
+          "invalid_API_version",
+          100
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "tuning_constants",
+      "expected": [
+        500,
+        2,
+        1000000
+      ],
+      "got": [
+        500,
+        2,
+        1000000
+      ],
+      "pass": true
+    },
+    {
+      "case": "limit_clamp_limited_vs_unlimited",
+      "expected": [
+        [
+          200,
+          null
+        ],
+        [
+          10,
+          null
+        ],
+        [
+          400,
+          null
+        ],
+        [
+          100000,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ],
+      "got": [
+        [
+          200,
+          null
+        ],
+        [
+          10,
+          null
+        ],
+        [
+          400,
+          null
+        ],
+        [
+          100000,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "limit_invalid_exact_message",
+      "expected": [
+        null,
+        "Invalid field 'limit', not unsigned integer."
+      ],
+      "got": [
+        null,
+        "Invalid field 'limit', not unsigned integer."
+      ],
+      "pass": true
+    },
+    {
+      "case": "ledger_by_context_negatives",
+      "expected": [
+        [
+          "Exactly one of ledger_hash and ledger_index can be set.",
+          0
+        ],
+        [
+          "Invalid field 'ledger_hash'.",
+          3000
+        ],
+        [
+          "Invalid field 'ledger_index'.",
+          3000
+        ],
+        [
+          "Ledger index too large",
+          3000
+        ],
+        [
+          "Ledger index too small",
+          3000
+        ],
+        [
+          "ok",
+          3000
+        ]
+      ],
+      "got": [
+        [
+          "Exactly one of ledger_hash and ledger_index can be set.",
+          0
+        ],
+        [
+          "Invalid field 'ledger_hash'.",
+          3000
+        ],
+        [
+          "Invalid field 'ledger_index'.",
+          3000
+        ],
+        [
+          "Ledger index too large",
+          3000
+        ],
+        [
+          "Ledger index too small",
+          3000
+        ],
+        [
+          "ok",
+          3000
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "param_error_exact",
+      "expected": {
+        "error": "invalidParams",
+        "error_code": 31,
+        "error_message": "Missing field 'account'."
+      },
+      "got": {
+        "error": "invalidParams",
+        "error_code": 31,
+        "error_message": "Missing field 'account'."
+      },
+      "pass": true
+    },
+    {
+      "case": "error_table_exact_subset",
+      "expected": [
+        [
+          3,
+          "forbidden",
+          "Bad credentials.",
+          403
+        ],
+        [
+          6,
+          "noPermission",
+          "You don't have permission for this command.",
+          401
+        ],
+        [
+          32,
+          "unknownCmd",
+          "Unknown method.",
+          405
+        ],
+        [
+          10,
+          "slowDown",
+          "You are placing too much load on the server.",
+          429
+        ],
+        [
+          9,
+          "tooBusy",
+          "The server is too busy to help you now.",
+          503
+        ]
+      ],
+      "got": [
+        [
+          3,
+          "forbidden",
+          "Bad credentials.",
+          403
+        ],
+        [
+          6,
+          "noPermission",
+          "You don't have permission for this command.",
+          401
+        ],
+        [
+          32,
+          "unknownCmd",
+          "Unknown method.",
+          405
+        ],
+        [
+          10,
+          "slowDown",
+          "You are placing too much load on the server.",
+          429
+        ],
+        [
+          9,
+          "tooBusy",
+          "The server is too busy to help you now.",
+          503
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "http_basic_authorized",
+      "expected": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "got": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "port_limit_increment_first",
+      "expected": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "got": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "case": "forwarded_extract",
+      "expected": [
+        "1.2.3.4",
+        "2001:db8::1",
+        "",
+        "1.2.3.4"
+      ],
+      "got": [
+        "1.2.3.4",
+        "2001:db8::1",
+        "",
+        "1.2.3.4"
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_no_infosub_no_url",
+      "expected": [
+        "rpcINVALID_PARAMS",
+        [],
+        20
+      ],
+      "got": [
+        "rpcINVALID_PARAMS",
+        [],
+        20
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_url_admin_only",
+      "expected": [
+        [
+          "rpcNO_PERMISSION",
+          [],
+          20
+        ],
+        [
+          null,
+          [
+            "ledger"
+          ],
+          20
+        ]
+      ],
+      "got": [
+        [
+          "rpcNO_PERMISSION",
+          [],
+          20
+        ],
+        [
+          null,
+          [
+            "ledger"
+          ],
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_streams_partial_before_error",
+      "expected": [
+        "rpcSTREAM_MALFORMED",
+        [
+          "ledger",
+          "server"
+        ],
+        20
+      ],
+      "got": [
+        "rpcSTREAM_MALFORMED",
+        [
+          "ledger",
+          "server"
+        ],
+        20
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_peer_status_admin_only_partial",
+      "expected": [
+        [
+          "rpcNO_PERMISSION",
+          [
+            "ledger"
+          ],
+          20
+        ],
+        [
+          null,
+          [
+            "peer_status"
+          ],
+          20
+        ]
+      ],
+      "got": [
+        [
+          "rpcNO_PERMISSION",
+          [
+            "ledger"
+          ],
+          20
+        ],
+        [
+          null,
+          [
+            "peer_status"
+          ],
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_streams_not_array_and_nonstring",
+      "expected": [
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          20
+        ],
+        [
+          "rpcSTREAM_MALFORMED",
+          [],
+          20
+        ]
+      ],
+      "got": [
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          20
+        ],
+        [
+          "rpcSTREAM_MALFORMED",
+          [],
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_accounts_negatives",
+      "expected": [
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          20
+        ],
+        [
+          "rpcACT_MALFORMED",
+          [],
+          20
+        ],
+        [
+          "rpcACT_MALFORMED",
+          [],
+          20
+        ],
+        [
+          null,
+          [],
+          20
+        ]
+      ],
+      "got": [
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          20
+        ],
+        [
+          "rpcACT_MALFORMED",
+          [],
+          20
+        ],
+        [
+          "rpcACT_MALFORMED",
+          [],
+          20
+        ],
+        [
+          null,
+          [],
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_history_not_enabled_before_charge",
+      "expected": [
+        [
+          "rpcNOT_ENABLED",
+          [],
+          20
+        ],
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          400
+        ],
+        [
+          null,
+          [],
+          400
+        ]
+      ],
+      "got": [
+        [
+          "rpcNOT_ENABLED",
+          [],
+          20
+        ],
+        [
+          "rpcINVALID_PARAMS",
+          [],
+          400
+        ],
+        [
+          null,
+          [],
+          400
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_books_errors",
+      "expected": [
+        "rpcSRC_CUR_MALFORMED",
+        "rpcSRC_ISR_MALFORMED",
+        "rpcDST_AMT_MALFORMED",
+        "rpcBAD_MARKET",
+        "rpcBAD_ISSUER",
+        "rpcDOMAIN_MALFORMED",
+        null
+      ],
+      "got": [
+        "rpcSRC_CUR_MALFORMED",
+        "rpcSRC_ISR_MALFORMED",
+        "rpcDST_AMT_MALFORMED",
+        "rpcBAD_MARKET",
+        "rpcBAD_ISSUER",
+        "rpcDOMAIN_MALFORMED",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "case": "subscribe_book_snapshot_medium_charge",
+      "expected": [
+        null,
+        [],
+        400
+      ],
+      "got": [
+        null,
+        [],
+        400
+      ],
+      "pass": true
+    },
+    {
+      "case": "unsubscribe_asymmetries",
+      "expected": [
+        [
+          "rpcSTREAM_MALFORMED",
+          [],
+          false
+        ],
+        [
+          null,
+          [
+            "peer_status"
+          ],
+          false
+        ],
+        [
+          "rpcNO_PERMISSION",
+          [],
+          false
+        ],
+        [
+          null,
+          [],
+          false
+        ],
+        [
+          "rpcSTREAM_MALFORMED",
+          [
+            "ledger"
+          ],
+          false
+        ]
+      ],
+      "got": [
+        [
+          "rpcSTREAM_MALFORMED",
+          [],
+          false
+        ],
+        [
+          null,
+          [
+            "peer_status"
+          ],
+          false
+        ],
+        [
+          "rpcNO_PERMISSION",
+          [],
+          false
+        ],
+        [
+          null,
+          [],
+          false
+        ],
+        [
+          "rpcSTREAM_MALFORMED",
+          [
+            "ledger"
+          ],
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "rpc_fees",
+      "expected": [
+        100,
+        20,
+        100,
+        400,
+        3000,
+        4000,
+        6000
+      ],
+      "got": [
+        100,
+        20,
+        100,
+        400,
+        3000,
+        4000,
+        6000
+      ],
+      "pass": true
+    },
+    {
+      "case": "normalized_balance_one_heavy",
+      "expected": [
+        93,
+        "ok"
+      ],
+      "got": [
+        93,
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "case": "charges_to_warn_same_instant",
+      "expected": [
+        [
+          8000,
+          5000
+        ],
+        [
+          1600,
+          5000
+        ],
+        [
+          400,
+          5000
+        ],
+        [
+          54,
+          5062
+        ]
+      ],
+      "got": [
+        [
+          8000,
+          5000
+        ],
+        [
+          1600,
+          5000
+        ],
+        [
+          400,
+          5000
+        ],
+        [
+          54,
+          5062
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "charges_to_drop_same_instant",
+      "expected": [
+        [
+          40000,
+          25000
+        ],
+        [
+          2000,
+          25000
+        ],
+        [
+          267,
+          25031
+        ]
+      ],
+      "got": [
+        [
+          40000,
+          25000
+        ],
+        [
+          2000,
+          25000
+        ],
+        [
+          267,
+          25031
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "warn_once_per_timepoint_and_fee",
+      "expected": [
+        true,
+        5125,
+        false
+      ],
+      "got": [
+        true,
+        5125,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "disconnect_adds_fee_drop",
+      "expected": [
+        true,
+        25187
+      ],
+      "got": [
+        true,
+        25187
+      ],
+      "pass": true
+    },
+    {
+      "case": "unlimited_never_warn_or_disconnect",
+      "expected": [
+        false,
+        false
+      ],
+      "got": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "case": "decay_one_second",
+      "expected": 96,
+      "got": 96,
+      "pass": true
+    },
+    {
+      "case": "decay_over_4_windows_resets",
+      "expected": [
+        0,
+        100
+      ],
+      "got": [
+        0,
+        100
+      ],
+      "pass": true
+    },
+    {
+      "case": "remote_balance_adds",
+      "expected": 1100,
+      "got": 1100,
+      "pass": true
+    },
+    {
+      "case": "disposition_boundaries",
+      "expected": [
+        "ok",
+        "warn",
+        "warn",
+        "drop"
+      ],
+      "got": [
+        "ok",
+        "warn",
+        "warn",
+        "drop"
+      ],
+      "pass": true
+    },
+    {
+      "case": "constants_canonical_sha256_full",
+      "expected": "be747cf0e2f6e9ae34b798282d148cde00fb2dfd92e31e85b64dd15c30a56a58",
+      "got": "be747cf0e2f6e9ae34b798282d148cde00fb2dfd92e31e85b64dd15c30a56a58",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "be747cf0e2f6e9ae34b798282d148cde00fb2dfd92e31e85b64dd15c30a56a58",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
+HARNESS PASS: all 65 cases passed
+exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.LC6cnMXMYG && cd /tmp/tmp.LC6cnMXMYG
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n 'enum class Role' src/xrpld/rpc/Role.h
+44:enum class Role { GUEST, USER, IDENTIFIED, ADMIN, PROXY, FORBID };
++ grep -n requestRole src/xrpld/rpc/detail/Role.cpp
+95:requestRole(
+138:    return isUnlimited(requestRole(required, port, params, remoteIp, user));
++ grep -n handlerArray src/xrpld/rpc/detail/Handler.cpp
+83:Handler const handlerArray[]{
+256:        static HandlerTable const handlerTable(handlerArray);
++ grep -n fillHandler src/xrpld/rpc/detail/RPCHandler.cpp
+130:fillHandler(JsonContext& context, Handler const*& result)
+225:    if (auto error = fillHandler(context, handler))
++ grep -n conditionMet src/xrpld/rpc/detail/Handler.h
+80:conditionMet(Condition condition_required, T& context)
++ grep -n maxRequestSize src/xrpld/rpc/detail/Tuning.h
+66:static int constexpr maxRequestSize = 1000000;
++ grep -n readLimitField src/xrpld/rpc/detail/RPCHelpers.cpp
+701:readLimitField(
++ grep -n doSubscribe src/xrpld/rpc/handlers/Subscribe.cpp
+38:doSubscribe(RPC::JsonContext& context)
+46:        JLOG(context.j.info()) << "doSubscribe: RPC subscribe requires a url";
+74:            JLOG(context.j.debug()) << "doSubscribe: building: " << strUrl;
+95:            JLOG(context.j.trace()) << "doSubscribe: reusing: " << strUrl;
+120:            JLOG(context.j.info()) << "doSubscribe: streams requires an array.";
+201:        JLOG(context.j.debug()) << "doSubscribe: accounts: " << ids.size();
+228:            << "doSubscribe: account_history_tx_stream: " << toBase58(*id);
++ grep -n feeHeavyBurdenRPC src/libxrpl/resource/Fees.cpp
+37:Charge const feeHeavyBurdenRPC(3000, "heavy RPC");
++ grep -n dropThreshold include/xrpl/resource/detail/Tuning.h
+35:    dropThreshold = 25000
+UPSTREAM PIN CHECK PASS
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+exit:0
+$ tamper detection: printf X >> REPORT.md (copy) && sha256sum -c MANIFEST.sha256
+REPORT.md: FAILED
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit:1 (nonzero expected: tamper detected)
+CLEAN CLONE PASS (local staged copy; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
